@@ -1,1 +1,2 @@
 from . import test_product_cost_security_stock_account
+from . import test_invoice_post_without_cost_access

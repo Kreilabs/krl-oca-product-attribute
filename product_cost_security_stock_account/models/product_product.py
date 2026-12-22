@@ -17,8 +17,10 @@ class ProductProduct(models.Model):
     total_value = fields.Monetary(groups=GROUP_PRODUCT_COST)
 
     def _cache_cost_fields_for_valuation(self):
+        if not self:
+            return
         sudo_for_cost_valuation(self, access="read").read(["standard_price"])
-        lots = self.env["stock.lot"].search([("product_id", "in", self.ids)])
+        lots = self.env["stock.lot"].sudo().search([("product_id", "in", self.ids)])
         if lots:
             lots.sudo().read(["standard_price"])
 

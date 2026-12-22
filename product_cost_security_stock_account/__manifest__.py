@@ -3,7 +3,7 @@
 {
     "name": "Product cost security stock account",
     "summary": "Glue module between product_cost_security and stock_account",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "development_status": "Beta",
     "category": "Stock",
     "website": "https://github.com/Kreilabs/krl-oca-product-attribute",

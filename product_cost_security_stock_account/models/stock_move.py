@@ -13,6 +13,14 @@ class StockMove(models.Model):
     remaining_value = fields.Monetary(groups=GROUP_PRODUCT_COST)
     standard_price = fields.Float(groups=GROUP_PRODUCT_COST)
 
+    def _set_value(self, recompute_date=None, skip_check=False):
+        records = sudo_for_cost_valuation(self, access="write")
+        if records.env is not self.env:
+            return records._set_value(
+                recompute_date=recompute_date, skip_check=skip_check
+            )
+        return super()._set_value(recompute_date=recompute_date, skip_check=skip_check)
+
     def _compute_value_manual(self):
         records = sudo_for_cost_valuation(self, access="read")
         if records.env is not self.env:
